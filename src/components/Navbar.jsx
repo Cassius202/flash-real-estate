@@ -229,7 +229,7 @@ const Navbar = ({ isOpen, setIsOpen }) => {
             <motion.img
               src={isOpen ? assets.cross_icon : assets.menu_icon}
               alt={isOpen ? "Close menu" : "Open menu"}
-              className="w-5 cursor-pointer select-none"
+              className={`w-5 cursor-pointer select-none ${isOpen && 'invert'}`}
               variants={hamburgerVariants}
               animate={isOpen ? "open" : "closed"}
               initial={false}

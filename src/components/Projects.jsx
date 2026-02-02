@@ -75,7 +75,7 @@ const Projects = () => {
         
         {/* slider itself and contents*/}
        
-        <div class="slider-wrapper">
+        <div className="slider-wrapper">
             <div id="image-slider" className="overflow-visible" ref={sliderRef}>
             {projectsData.map((project, index) => (
                 <div key={index} className='project-container overflow-visible'>
