@@ -1,0 +1,191 @@
+@import "tailwindcss";
+* {
+  font-family: "Outfit", sans-serif;
+}
+#root {
+  max-width: 100vw; overflow-x: hidden;
+}
+/* special class */
+html {
+    scroll-behavior: smooth;
+  }
+  /* Chrome, Edge, and Safari */
+  ::-webkit-scrollbar {
+    width: 8px; /* This sets the width */
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent; /* Makes the track invisible */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700/50 rounded-full; /* Subtle dark color */
+    border: 2px solid transparent; /* Creates "padding" around the thumb */
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600; /* Brightens slightly on hover */
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin; /* Options: auto, thin, none */
+    scrollbar-color: theme('colors.zinc.700') transparent;
+  }
+
+.is-container{
+  width: 100%;
+  display: flex;
+  text-align: center;
+}
+
+.Header {
+  background: linear-gradient(#00000020, #00000020), url('assets/header_img.png') no-repeat center/cover;
+  height: 100vh;
+  width: 100vw;
+}
+#menu > a {
+  position: relative;
+}
+#menu a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: rgb(185, 185, 185);
+  bottom: -4px; left: 0;
+  scale: 0; transition: .15s ease;
+}
+#menu a:hover::after {
+  scale: 1;
+}
+img {
+  width: 100%;
+  object-fit: cover;
+}
+
+#navigation-bar {
+  background: linear-gradient(to bottom, #00000025, transparent);
+}
+
+[data-tooltip] {
+  position: relative;
+  cursor: pointer;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  white-space: nowrap;
+  font: .75rem;
+  color: #222;
+  background: white;
+  padding: .2rem .6rem;
+  border-radius: .4rem;
+  right: -2px; bottom: -2.5rem;
+  scale: 0; transition: 90ms;
+}
+
+[data-tooltip]:hover::before, [data-tooltip]:hover::after {
+  scale: 1;
+}
+
+.hamburger-menu {
+  z-index: 200;
+}
+.sidebar-menu a {
+  background: #3434391b;
+  transition: .08s ease;
+}
+.sidebar-menu a:hover {
+  background: #585863;
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .header-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .header-buttons a {
+    width: 150px;
+  }
+}
+
+/* The new wrapper for both the slider and details */
+.slider-wrapper {
+  position: relative; /* Establish positioning context for .details */
+  width: 78%;
+  margin-bottom: 2rem;
+}
+
+#image-slider {
+  aspect-ratio: 8/9;
+  width: 100%; /* Take full width of new wrapper */
+  border-radius: .5rem;
+  overflow-x: scroll;
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overflow-y: visible; /* Now has no effect on clipping */
+}
+
+.project-container {
+  width: 100%;
+  overflow-y: visible;
+  height: 100%;
+  flex-shrink:0;
+  scroll-snap-align: start;
+}
+
+.image-holder {
+  overflow: hidden;
+}
+
+.details {
+  position: absolute; /* Positioned relative to .slider-wrapper */
+  bottom: 0%; left: 50%;
+  translate: -50% 50%;
+  background: white;
+  height: 5rem;
+  width: 50%;
+  box-shadow: 0 2px 8px #00000077;
+  z-index: 10;
+  border-radius: 4px;
+  p {
+    font-family: system-ui;
+  }
+}
+
+@media (min-width: 768px) {
+ .slider-wrapper {
+  width: 65%;
+}
+
+#image-slider {
+  aspect-ratio: 9/5;
+  width: 100%; /* Take full width of new wrapper */
+}
+
+.image-holder {
+  overflow: hidden;
+}
+
+}
+
+@media (max-width: 600px) {
+  .cta {
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+  .form-container {
+    max-width: screen;
+    padding: 0;
+    margin: 0;
+  }
+  .contact-form {
+    flex-direction: column;
+  }
+ }
